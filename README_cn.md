@@ -53,7 +53,7 @@ sudo dnf install ubctl
 sudo ubctl ls
 ```
 
-## 快速开始
+## 从源码运行
 
 1. 下载 ubwatch 源码。执行成功后，当前目录中会出现一个 `ubwatch` 文件夹。
 
@@ -73,6 +73,12 @@ sudo ubctl ls
    ```sh
    sudo python3 ubwatch.py mem_bw -t 10 -i 2
    ```
+
+也可以在同一个目录用模块入口查看帮助。
+
+```sh
+python3 -m ubwatch --help
+```
 
 ## 查询模式与参数
 
@@ -159,6 +165,25 @@ Chip    Ports       CTP TX(pkt/s)  CTP RX(pkt/s)
 
 运行结束后，工具会输出有效刷新结果的平均值（`Average`）和最大值（`Max`）。
 如果想提前停止，在运行工具的终端按 `Ctrl+C`，也会输出汇总。
+
+## 离线测试
+
+在包含 `ubwatch.py` 的源码目录运行测试。测试使用模拟的 `ubctl` 输出，
+覆盖端口筛选和配对、四种查询、统计汇总及帮助输出，无需 UB 硬件或管理员权限。
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+## 目录结构
+
+| 路径 | 用途 |
+| --- | --- |
+| `ubwatch.py` | 从源码运行的兼容入口 |
+| `ubwatch/` | Python 包，包含命令行、设备发现、采集、统计和输出 |
+| `tests/` | 离线单元测试 |
+| `pyproject.toml` | Python 构建配置和安装后的 `ubwatch` 入口 |
+| `MANIFEST.in` | 源码归档需要包含的文件 |
 
 ## 许可证
 

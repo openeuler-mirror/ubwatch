@@ -64,7 +64,7 @@ to check the installation, driver, and links.
 sudo ubctl ls
 ```
 
-## Quick Start
+## Run from Source
 
 1. Download the ubwatch source. When the command succeeds, a folder named
    `ubwatch` appears in your current directory.
@@ -87,6 +87,12 @@ sudo ubctl ls
    ```sh
    sudo python3 ubwatch.py mem_bw -t 10 -i 2
    ```
+
+You can also view the help through the module entry point from the same folder.
+
+```sh
+python3 -m ubwatch --help
+```
 
 ## Query Modes and Options
 
@@ -176,6 +182,27 @@ Chip    Ports       CTP TX(pkt/s)  CTP RX(pkt/s)
 At the end of the run, the tool reports the average (`Average`) and maximum
 (`Max`) of valid refresh results. To stop early and see the summary, press
 `Ctrl+C` in the terminal where the tool is running.
+
+## Offline Tests
+
+Run the tests from the source folder that contains `ubwatch.py`. The tests use
+simulated `ubctl` output and cover port selection and pairing, all four queries,
+summary statistics, and help output. They require no UB hardware or administrator
+privileges.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+## Project Layout
+
+| Path | Purpose |
+| --- | --- |
+| `ubwatch.py` | Compatibility entry point for running from source |
+| `ubwatch/` | Python package with the CLI, device discovery, collection, statistics, and output |
+| `tests/` | Offline unit tests |
+| `pyproject.toml` | Python build configuration and the installed `ubwatch` entry point |
+| `MANIFEST.in` | Files to include in the source distribution |
 
 ## License
 

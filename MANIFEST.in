@@ -1,0 +1,2 @@
+include LICENSE README_cn.md ubwatch.py
+recursive-include tests *.py
